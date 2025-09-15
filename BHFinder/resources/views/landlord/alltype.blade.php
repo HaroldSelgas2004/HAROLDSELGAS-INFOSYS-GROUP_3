@@ -6,3 +6,4 @@
 <h1>Landlord Alltype Page</h1>
 <p>Content for landlord Alltype rooms.</p>
 @endsection
+

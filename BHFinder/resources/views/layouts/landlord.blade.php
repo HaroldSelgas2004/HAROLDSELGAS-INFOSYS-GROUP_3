@@ -11,7 +11,7 @@
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
     @include('partials.navbar')
-    @include('partials.sidebar-student')
+    @include('partials.sidebar-landlord')
 
     <div class="content-wrapper">
         <section class="content">

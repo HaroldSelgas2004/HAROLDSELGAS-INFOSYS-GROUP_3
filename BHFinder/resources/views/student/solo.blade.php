@@ -4,5 +4,5 @@
 
 @section('content')
 <h1>Student Solo Page</h1>
-<p>Content for landlord solo rooms.</p>
+<p>Content for student solo rooms.</p>
 @endsection

@@ -4,5 +4,5 @@
 
 @section('content')
 <h1>Student Alltype Page</h1>
-<p>Content for landlord Alltype rooms.</p>
+<p>Content for student Alltype rooms.</p>
 @endsection
