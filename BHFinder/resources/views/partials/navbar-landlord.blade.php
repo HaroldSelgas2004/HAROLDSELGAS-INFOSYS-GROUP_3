@@ -11,7 +11,8 @@
                 <i class="fas fa-user"></i> {{ Auth::user()->name }}
             </a>
             <div class="dropdown-menu dropdown-menu-right">
-                <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                <a href="{{ route('landlord.settings') }}" class="dropdown-item">
+        <i class="fas fa-cog"></i> Settings </a>
                 <div class="dropdown-divider"></div>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf

@@ -10,7 +10,7 @@
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
-    @include('partials.navbar')
+    @include('partials.navbar-student')
     @include('partials.sidebar-student')
 
     <div class="content-wrapper">

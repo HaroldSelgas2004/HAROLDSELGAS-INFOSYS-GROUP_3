@@ -57,3 +57,26 @@ Route::middleware('auth')->group(function () {
     return redirect()->route('login');
 })->name('logout');
 });
+
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\LandlordController;
+
+// Landlord routes
+Route::prefix('landlord')->name('landlord.')->group(function () {
+    Route::get('/dashboard', [LandlordController::class, 'dashboard'])->name('dashboard');
+    Route::get('/settings', [LandlordController::class, 'settings'])->name('settings');
+    Route::get('/solo', [LandlordController::class, 'solo'])->name('solo');
+    Route::get('/dou', [LandlordController::class, 'dou'])->name('dou');
+    Route::get('/squad', [LandlordController::class, 'squad'])->name('squad');
+    Route::get('/alltype', [LandlordController::class, 'alltype'])->name('alltype');
+});
+
+// Student routes
+Route::prefix('student')->name('student.')->group(function () {
+    Route::get('/dashboard', [StudentController::class, 'dashboard'])->name('dashboard');
+    Route::get('/settings', [StudentController::class, 'settings'])->name('settings');
+    Route::get('/solo', [StudentController::class, 'solo'])->name('solo');
+    Route::get('/dou', [StudentController::class, 'dou'])->name('dou');
+    Route::get('/squad', [StudentController::class, 'squad'])->name('squad');
+    Route::get('/alltype', [StudentController::class, 'alltype'])->name('alltype');
+});
