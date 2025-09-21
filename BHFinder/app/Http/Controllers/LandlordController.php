@@ -23,7 +23,7 @@ class LandlordController extends Controller
 
     public function dou()
     {
-        return view('landlord.duo');
+        return view('landlord.dou');
     }
 
     public function squad()

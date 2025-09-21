@@ -24,7 +24,7 @@ class StudentController extends Controller
 
     public function dou()
     {
-        return view('student.duo');
+        return view('student.dou');
     }
 
     public function squad()
