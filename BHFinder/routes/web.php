@@ -1,7 +1,9 @@
 <?php
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserControl;
+use App\Http\Controllers\Landlord\RoomController;
 
 Route::get('/', function () {
     return view('login');
@@ -19,11 +21,7 @@ Route::post('/register', [UserControl::class, 'register'])->name('register.submi
 // Login
 Route::post('/login', [UserControl::class, 'login'])->name('login.submit');
 
-// Dashboards (protected)
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard/student', fn() => view('dashboardstudent'))->name('student.dashboard');
-    Route::get('/dashboard/landlord', fn() => view('dashboardlandlord'))->name('landlord.dashboard');
-
+// Protected routes
 Route::middleware('auth')->group(function () {
 
     // Student dashboard
@@ -40,20 +38,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/landlord/squad', fn() => view('landlord.squad'))->name('landlord.squad');
     Route::get('/landlord/alltype', fn() => view('landlord.alltype'))->name('landlord.alltype');
 
+    // Landlord rooms
+    Route::prefix('landlord')->name('landlord.')->group(function () {
+        Route::get('rooms/create', [RoomController::class, 'create'])->name('room.create');
+        Route::post('rooms', [RoomController::class, 'store'])->name('room.store');
+    });
+
+    // Logout
     Route::post('/logout', function () {
         Auth::logout();
         request()->session()->invalidate();
         request()->session()->regenerateToken();
         return redirect()->route('login');
     })->name('logout');
-});
-
-    
-
- Route::post('/logout', function () {
-    Auth::logout();
-    request()->session()->invalidate();
-    request()->session()->regenerateToken();
-    return redirect()->route('login');
-})->name('logout');
 });
