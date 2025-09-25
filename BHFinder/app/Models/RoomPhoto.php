@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -9,16 +10,24 @@ class RoomPhoto extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['room_id', 'filename'];
+    protected $fillable = [
+        'room_id',
+        'path',
+    ];
 
+    /**
+     * Relationships
+     */
     public function room()
     {
-        return $this->belongsTo(Room::class);
+        return $this->belongsTo(Room::class, 'room_id');
     }
 
-    // Helper to get the full URL
-    public function url()
+    /**
+     * Accessor for full image URL
+     */
+    public function getUrlAttribute()
     {
-        return Storage::disk('public')->url($this->filename);
+        return Storage::disk('public')->url($this->path);
     }
 }

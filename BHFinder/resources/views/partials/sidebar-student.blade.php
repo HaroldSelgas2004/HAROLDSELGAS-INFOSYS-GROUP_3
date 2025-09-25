@@ -3,7 +3,7 @@
 @endphp
 
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="{{ route('student.dashboard') }}" class="brand-link">
+    <a href="{{ route('landlord.dashboard') }}" class="brand-link">
         <span class="brand-text font-weight-light">BoardingHub</span>
     </a>
     <div class="sidebar">
@@ -11,15 +11,15 @@
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                 <!-- Dashboard -->
                 <li class="nav-item">
-                    <a href="{{ route('student.dashboard') }}" class="nav-link {{ $currentRoute == 'student.dashboard' ? 'active' : '' }}">
+                    <a href="{{ route('landlord.dashboard') }}" class="nav-link {{ $currentRoute == 'landlord.dashboard' ? 'active' : '' }}">
                         <i class="nav-icon fas fa-home"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
 
                 <!-- Rooms dropdown -->
-                <li class="nav-item has-treeview {{ in_array($currentRoute, ['student.solo','student.dou','student.squad','student.alltype']) ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ in_array($currentRoute, ['student.solo','student.dou','student.squad','student.alltype']) ? 'active' : '' }}">
+                <li class="nav-item has-treeview {{ in_array($currentRoute, ['landlord.solo','landlord.duo','landlord.squad','landlord.alltype']) ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link {{ in_array($currentRoute, ['landlord.solo','landlord.duo','landlord.squad','landlord.alltype']) ? 'active' : '' }}">
                         <i class="nav-icon fas fa-bed"></i>
                         <p>
                             Rooms
@@ -28,25 +28,25 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('student.solo') }}" class="nav-link {{ $currentRoute == 'student.solo' ? 'active' : '' }}">
+                            <a href="{{ route('landlord.solo') }}" class="nav-link {{ $currentRoute == 'landlord.solo' ? 'active' : '' }}">
                                 <i class="fas fa-user nav-icon"></i>
                                 <p>Solo</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('student.dou') }}" class="nav-link {{ $currentRoute == 'student.dou' ? 'active' : '' }}">
+                            <a href="{{ route('landlord.duo') }}" class="nav-link {{ $currentRoute == 'landlord.duo' ? 'active' : '' }}">
                                 <i class="fas fa-users nav-icon"></i>
-                                <p>Dou</p>
+                                <p>Duo</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('student.squad') }}" class="nav-link {{ $currentRoute == 'student.squad' ? 'active' : '' }}">
+                            <a href="{{ route('landlord.squad') }}" class="nav-link {{ $currentRoute == 'landlord.squad' ? 'active' : '' }}">
                                 <i class="fas fa-users nav-icon"></i>
                                 <p>Squad</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('student.alltype') }}" class="nav-link {{ $currentRoute == 'student.alltype' ? 'active' : '' }}">
+                            <a href="{{ route('landlord.alltype') }}" class="nav-link {{ $currentRoute == 'landlord.alltype' ? 'active' : '' }}">
                                 <i class="fas fa-th nav-icon"></i>
                                 <p>All Type</p>
                             </a>

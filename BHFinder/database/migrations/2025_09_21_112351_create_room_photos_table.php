@@ -6,23 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up()
-{
-    Schema::create('room_photos', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('room_id')->constrained('rooms')->onDelete('cascade');
-        $table->string('filename'); // stored path relative to storage/app/public
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('room_photos', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('room_id')->constrained('rooms')->onDelete('cascade');
+            $table->string('path'); // ✅ match with model
+            $table->timestamps();
+        });
+    }
 
-
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('room_photos');

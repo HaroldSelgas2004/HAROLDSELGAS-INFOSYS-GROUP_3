@@ -14,8 +14,8 @@
 
     <!-- Dou -->
     <div class="col-lg-3 col-6">
-        <a href="{{ route('student.dou') }}" class="small-box bg-success text-center d-flex flex-column justify-content-center" style="height:140px;">
-            <div class="inner"><p class="text-white">Dou</p></div>
+        <a href="{{ route('student.duo') }}" class="small-box bg-success text-center d-flex flex-column justify-content-center" style="height:140px;">
+            <div class="inner"><p class="text-white">Duo</p></div>
             <div class="icon"><i class="fas fa-users text-white" style="font-size:40px;"></i></div>
         </a>
     </div>

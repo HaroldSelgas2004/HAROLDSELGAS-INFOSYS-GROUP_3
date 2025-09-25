@@ -18,8 +18,8 @@
                 </li>
 
                 <!-- Rooms dropdown -->
-                <li class="nav-item has-treeview {{ in_array($currentRoute, ['landlord.solo','landlord.dou','landlord.squad','landlord.alltype']) ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ in_array($currentRoute, ['landlord.solo','landlord.dou','landlord.squad','landlord.alltype']) ? 'active' : '' }}">
+                <li class="nav-item has-treeview {{ in_array($currentRoute, ['landlord.solo','landlord.duo','landlord.squad','landlord.alltype']) ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link {{ in_array($currentRoute, ['landlord.solo','landlord.duo','landlord.squad','landlord.alltype']) ? 'active' : '' }}">
                         <i class="nav-icon fas fa-bed"></i>
                         <p>
                             Rooms
@@ -34,9 +34,9 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('landlord.dou') }}" class="nav-link {{ $currentRoute == 'landlord.dou' ? 'active' : '' }}">
+                            <a href="{{ route('landlord.duo') }}" class="nav-link {{ $currentRoute == 'landlord.duo' ? 'active' : '' }}">
                                 <i class="fas fa-users nav-icon"></i>
-                                <p>Dou</p>
+                                <p>Duo</p>
                             </a>
                         </li>
                         <li class="nav-item">
