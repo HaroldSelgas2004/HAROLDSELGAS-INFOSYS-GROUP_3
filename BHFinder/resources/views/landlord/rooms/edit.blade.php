@@ -125,34 +125,33 @@
             </div>
 
             <!-- Photos -->
-            <div class="card card-info">
-              <div class="card-header"><h3 class="card-title">Photos</h3></div>
-              <div class="card-body">
-                <label>Existing Photos</label>
-                <div class="d-flex flex-wrap mb-3">
-                  @forelse ($room->photos as $photo)
-                    <div class="photo-wrapper">
-                      <img src="{{ $photo->url }}" class="preview-img" alt="Boardinghouse Photo">
-                      <form action="{{ route('landlord.room.photo.destroy', $photo->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this photo?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="delete-btn" title="Delete photo">&times;</button>
-                      </form>
-                    </div>
-                  @empty
-                    <p class="text-muted">No photos uploaded yet.</p>
-                  @endforelse
-                </div>
-
-                <div class="form-group">
-                  <label for="photos">Upload More Photos</label>
-                  <input type="file" id="photos" name="photos[]" class="form-control" multiple accept="image/*">
-                </div>
-                <div id="photoPreviews" class="d-flex flex-wrap"></div>
-              </div>
-            </div>
+<div class="card card-info">
+  <div class="card-header"><h3 class="card-title">Photos</h3></div>
+  <div class="card-body">
+    <label>Existing Photos</label>
+    <div class="d-flex flex-wrap mb-3">
+      @forelse ($room->photos as $photo)
+        <div class="photo-wrapper text-center">
+          <img src="{{ asset('storage/' . $photo->path) }}" class="preview-img" alt="Boardinghouse Photo">
+          <div class="mt-1">
+            <input type="checkbox" name="delete_photos[]" value="{{ $photo->id }}">
+            <small>Delete</small>
           </div>
         </div>
+      @empty
+        <p class="text-muted">No photos uploaded yet.</p>
+      @endforelse
+    </div>
+
+    <div class="form-group">
+      <label for="photos">Upload More Photos</label>
+      <input type="file" id="photos" name="photos[]" class="form-control" multiple accept="image/*">
+    </div>
+    <div id="photoPreviews" class="d-flex flex-wrap"></div>
+  </div>
+</div>
+
+
 
         <!-- Actions -->
         <div class="row mt-4">

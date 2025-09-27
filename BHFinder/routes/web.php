@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserControl;
 use App\Http\Controllers\Landlord\RoomController;
+use App\Http\Controllers\Student\RoomController as StudentRoomController;
 
 // ----------------- Public Routes -----------------
 Route::get('/', function () {
@@ -25,39 +26,36 @@ Route::post('/login', [UserControl::class, 'login'])->name('login.submit');
 // ----------------- Protected Routes -----------------
 Route::middleware('auth')->group(function () {
 
-    // ----------------- Student -----------------
-    Route::prefix('student')->name('student.')->group(function () {
-        Route::get('/dashboard', fn() => view('student.dashboard'))->name('dashboard');
-        Route::get('/solo', fn() => view('student.solo'))->name('solo');
-        Route::get('/duo', fn() => view('student.duo'))->name('duo');
-        Route::get('/squad', fn() => view('student.squad'))->name('squad');
-        Route::get('/alltype', fn() => view('student.alltype'))->name('alltype');
-    });
+// ----------------- Student -----------------
+Route::get('/dashboard/student', fn() => view('student.dashboard'))->name('student.dashboard');
+
+Route::get('/student/solo', [StudentRoomController::class, 'solo'])->name('student.solo');
+Route::get('/student/duo', [StudentRoomController::class, 'duo'])->name('student.duo');
+Route::get('/student/squad', [StudentRoomController::class, 'squad'])->name('student.squad');
+Route::get('/student/alltype', [StudentRoomController::class, 'alltype'])->name('student.alltype');
+
+// NEW: Full view of a single room
+Route::get('/student/room/{room}', [StudentRoomController::class, 'show'])->name('student.room.show');
+
 
     // ----------------- Landlord -----------------
-    Route::prefix('landlord')->name('landlord.')->group(function () {
-        Route::get('/dashboard', fn() => view('landlord.dashboard'))->name('dashboard');
+    Route::get('/dashboard/landlord', fn() => view('landlord.dashboard'))->name('landlord.dashboard');
 
-        // Listing pages
-        Route::get('/solo', [RoomController::class, 'indexSolo'])->name('solo');
-        Route::get('/duo', [RoomController::class, 'indexDuo'])->name('duo');
-        Route::get('/squad', [RoomController::class, 'indexSquad'])->name('squad');
-        Route::get('/alltype', [RoomController::class, 'indexAllType'])->name('alltype');
+    // Listing pages
+    Route::get('/landlord/solo', [RoomController::class, 'indexSolo'])->name('landlord.solo');
+    Route::get('/landlord/duo', [RoomController::class, 'indexDuo'])->name('landlord.duo');
+    Route::get('/landlord/squad', [RoomController::class, 'indexSquad'])->name('landlord.squad');
+    Route::get('/landlord/alltype', [RoomController::class, 'indexAllType'])->name('landlord.alltype');
+    Route::get('/landlord/room/{room}', [RoomController::class, 'show'])->name('landlord.room.show');
 
-        // Room management
-        Route::get('/rooms/create', [RoomController::class, 'create'])->name('room.create');
-        Route::post('/rooms', [RoomController::class, 'store'])->name('room.store');
 
-        // Edit / Update Room
-        Route::get('/rooms/{id}/edit', [RoomController::class, 'edit'])->name('room.edit');
-        Route::put('/rooms/{id}', [RoomController::class, 'update'])->name('room.update');
+    // Room management
+Route::get('/landlord/rooms/create', [RoomController::class, 'create'])->name('landlord.room.create');
+Route::post('/landlord/rooms', [RoomController::class, 'store'])->name('landlord.room.store');
+Route::get('/landlord/rooms/{id}/edit', [RoomController::class, 'edit'])->name('landlord.room.edit');
+Route::put('/landlord/rooms/{id}', [RoomController::class, 'update'])->name('landlord.room.update');
+Route::delete('/landlord/rooms/{id}', [RoomController::class, 'destroy'])->name('landlord.room.destroy');
 
-        // Delete Room
-        Route::delete('/rooms/{id}', [RoomController::class, 'destroy'])->name('room.destroy');
-
-        // Delete Room Photo
-        Route::delete('/rooms/photos/{id}', [RoomController::class, 'destroyPhoto'])->name('room.photo.destroy');
-    });
 
     // ----------------- Logout -----------------
     Route::post('/logout', function () {
@@ -66,4 +64,4 @@ Route::middleware('auth')->group(function () {
         request()->session()->regenerateToken();
         return redirect()->route('login');
     })->name('logout');
-});  
+}); 

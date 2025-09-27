@@ -34,7 +34,7 @@ class RoomController extends Controller
     public function indexDuo()   { return $this->indexFor('duo'); }
     public function indexSquad() { return $this->indexFor('squad'); }
 
-    // ✅ All room types
+    // ✅ Show all room types
     public function indexAllType()
     {
         $rooms = Room::with('photos')
@@ -45,17 +45,17 @@ class RoomController extends Controller
     }
 
     // -------------------- STORE --------------------
-   public function store(Request $request)
-{
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'description' => 'required|string',
-        'location' => 'required|string|max:255',
-        'price' => 'required|numeric|min:0',
-        'photos' => 'required|array|min:3',
-        'photos.*' => 'image|mimes:jpg,jpeg,png|max:2048',
-        'type' => 'required|string|in:solo,duo,squad,alltype',
-    ]);
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string',
+            'location'    => 'required|string|max:255',
+            'price'       => 'required|numeric|min:0',
+            'photos'      => 'required|array|min:3',
+            'photos.*'    => 'image|mimes:jpg,jpeg,png,gif,webp|max:5120',
+            'type'        => 'required|string|in:solo,duo,squad,alltype',
+        ]);
 
         DB::beginTransaction();
         try {
@@ -80,7 +80,8 @@ class RoomController extends Controller
             $redirectRoute = match ($room->type) {
                 'duo'   => 'landlord.duo',
                 'squad' => 'landlord.squad',
-                default => 'landlord.solo',
+                'solo'  => 'landlord.solo',
+                default => 'landlord.alltype',
             };
 
             return redirect()
@@ -103,60 +104,66 @@ class RoomController extends Controller
         return view('landlord.rooms.edit', compact('room'));
     }
 
-   // -------------------- UPDATE --------------------
-public function update(Request $request, $id)
-{
-    $room = Room::where('user_id', Auth::id())->findOrFail($id);
+    // -------------------- UPDATE --------------------
+    public function update(Request $request, $id)
+    {
+        $room = Room::where('user_id', Auth::id())->findOrFail($id);
 
-    $validated = $request->validate([
-        'name'        => 'required|string|max:255',
-        'description' => 'required|string',
-        'location'    => 'required|string|max:255',
-        'price'       => 'required|numeric|min:0',
-        'photos.*'    => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:5120',
-        'delete_photos' => 'nullable|array',
-        'delete_photos.*' => 'exists:room_photos,id',
-    ]);
+        $validated = $request->validate([
+            'name'            => 'required|string|max:255',
+            'description'     => 'required|string',
+            'location'        => 'required|string|max:255',
+            'price'           => 'required|numeric|min:0',
+            'photos.*'        => 'nullable|image|mimes:jpeg,jpg,png,gif,webp|max:5120',
+            'delete_photos'   => 'nullable|array',
+            'delete_photos.*' => 'exists:room_photos,id',
+        ]);
 
-    DB::beginTransaction();
+        DB::beginTransaction();
+        try {
+            // ✅ Update room details
+            $room->update($request->only(['name', 'description', 'location', 'price']));
 
-    try {
-        // Update room info
-        $room->update($validated);
-
-        // Delete selected photos (if any)
-        if (!empty($validated['delete_photos'])) {
-            foreach ($validated['delete_photos'] as $photoId) {
-                $photo = $room->photos()->find($photoId);
-                if ($photo) {
-                    Storage::disk('public')->delete($photo->path);
-                    $photo->delete();
+            // ✅ Delete selected photos
+            if ($request->filled('delete_photos')) {
+                foreach ($request->delete_photos as $photoId) {
+                    $photo = $room->photos()->find($photoId);
+                    if ($photo) {
+                        Storage::disk('public')->delete($photo->path);
+                        $photo->delete();
+                    }
                 }
             }
-        }
 
-        // Add new photos
-        if ($request->hasFile('photos')) {
-            foreach ($request->file('photos') as $file) {
-                $path = $file->store("rooms/{$room->id}", 'public');
-                $room->photos()->create(['path' => $path]);
+            // ✅ Add new photos
+            if ($request->hasFile('photos')) {
+                foreach ($request->file('photos') as $file) {
+                    $path = $file->store("rooms/{$room->id}", 'public');
+                    $room->photos()->create(['path' => $path]);
+                }
             }
+
+            DB::commit();
+
+            // ✅ Redirect based on type
+            $redirectRoute = match ($room->type) {
+                'duo'   => 'landlord.duo',
+                'squad' => 'landlord.squad',
+                'solo'  => 'landlord.solo',
+                default => 'landlord.alltype',
+            };
+
+            return redirect()
+                ->route($redirectRoute)
+                ->with('success', '✅ Boardinghouse updated successfully!');
+
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return back()
+                ->withInput()
+                ->withErrors(['update_error' => 'Update failed: ' . $e->getMessage()]);
         }
-
-        DB::commit();
-
-        return redirect()
-            ->route('landlord.room.edit', $room->id)
-            ->with('success', '✅ Boardinghouse updated successfully!');
-
-    } catch (\Throwable $e) {
-        DB::rollBack();
-        return back()
-            ->withInput()
-            ->withErrors(['update_error' => 'Update failed: ' . $e->getMessage()]);
     }
-}
-
 
     // -------------------- DELETE PHOTO --------------------
     public function destroyPhoto($id)
@@ -177,8 +184,18 @@ public function update(Request $request, $id)
 
         return back()->with('success', 'Photo deleted successfully.');
     }
+// -------------------- Show own Room --------------------
+    public function show($id)
+{
+    $room = Room::with(['photos', 'landlord'])
+        ->where('user_id', Auth::id()) // landlord can only see their own room
+        ->findOrFail($id);
 
-    // -------------------- DELETE ROOM (optional) --------------------
+    return view('landlord.rooms.show', compact('room'));
+}
+
+
+    // -------------------- DELETE ROOM --------------------
     public function destroy($id)
     {
         $room = Room::where('user_id', Auth::id())->findOrFail($id);
@@ -193,11 +210,20 @@ public function update(Request $request, $id)
                 $photo->delete();
             }
 
+            $type = $room->type; // store type before delete
             $room->delete();
 
             DB::commit();
 
-            return redirect()->route('landlord.alltype')
+            // ✅ Redirect back based on type
+            $redirectRoute = match ($type) {
+                'duo'   => 'landlord.duo',
+                'squad' => 'landlord.squad',
+                'solo'  => 'landlord.solo',
+                default => 'landlord.alltype',
+            };
+
+            return redirect()->route($redirectRoute)
                 ->with('success', 'Boardinghouse deleted successfully.');
 
         } catch (Exception $e) {

@@ -16,18 +16,25 @@ class RoomPhoto extends Model
     ];
 
     /**
-     * Relationships
+     * Relationship: A photo belongs to a room
      */
     public function room()
     {
-        return $this->belongsTo(Room::class, 'room_id');
+        return $this->belongsTo(Room::class);
     }
 
     /**
-     * Accessor for full image URL
+     * Accessor: Get the full image URL
      */
     public function getUrlAttribute()
     {
-        return Storage::disk('public')->url($this->path);
+        return $this->path 
+            ? Storage::disk('public')->url($this->path) 
+            : null;
     }
+
+    /**
+     * Auto-append "url" to model output (JSON/array)
+     */
+    protected $appends = ['url'];
 }
