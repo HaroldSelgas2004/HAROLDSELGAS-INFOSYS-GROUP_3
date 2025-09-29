@@ -6,7 +6,13 @@ use App\Http\Controllers\UserControl;
 use App\Http\Controllers\Landlord\RoomController;
 use App\Http\Controllers\Student\RoomController as StudentRoomController;
 
+
+
 // ----------------- Public Routes -----------------
+Route::get('/forgot-password', function () {
+    return view('forgot-password');
+})->name('forgot-password');
+
 Route::get('/', function () {
     return view('login');
 })->name('login');

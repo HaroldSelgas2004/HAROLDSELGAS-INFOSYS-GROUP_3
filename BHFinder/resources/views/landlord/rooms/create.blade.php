@@ -160,7 +160,7 @@
         </div>
 
         <div class="row mt-4">
-          <div class="col-12 d-flex justify-content-between">
+          <div class="col-2 d-flex justify-content-between">
             <button type="submit" class="btn btn-primary">Post</button>
             <a href="{{ url()->previous() }}" class="btn btn-secondary">Cancel</a>
           </div>
