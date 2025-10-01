@@ -33,8 +33,16 @@ class RoomPhoto extends Model
             : null;
     }
 
+
+    public function comments()
+{
+    return $this->hasMany(Comment::class);
+}
+
     /**
      * Auto-append "url" to model output (JSON/array)
      */
     protected $appends = ['url'];
 }
+
+

@@ -37,4 +37,11 @@ class Room extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    // Relationship to comments
+    public function comments()
+{
+    return $this->hasMany(Comment::class);
+}
+
 }
