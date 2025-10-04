@@ -5,7 +5,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1>Duo Rooms</h1>
-    <a href="{{ route('landlord.room.create', ['type' => 'duo']) }}" class="btn btn-primary">Add Room +</a>
+    <a href="{{ route('landlord.room.create', ['type' => 'duo']) }}" class="btn btn-primary">Add Room+ </a>
 </div>
 
 @if($rooms->isEmpty())
