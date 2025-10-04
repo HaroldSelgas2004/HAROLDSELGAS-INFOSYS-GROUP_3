@@ -72,3 +72,11 @@ Route::middleware('auth')->group(function () {
         return redirect()->route('login');
     })->name('logout');
 });
+
+// ----------------- Settings -----------------
+Route::get('/student/settings', [App\Http\Controllers\Student\SettingsController::class, 'index'])
+    ->name('student.settings');
+
+Route::get('/landlord/settings', [App\Http\Controllers\Landlord\SettingsController::class, 'index'])
+    ->name('landlord.settings');
+    

@@ -10,14 +10,24 @@
             <a class="nav-link" data-toggle="dropdown" href="#">
                 <i class="fas fa-user"></i> {{ Auth::user()->name }}
             </a>
-            <div class="dropdown-menu dropdown-menu-right">
-                <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
-                <div class="dropdown-divider"></div>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</button>
-                </form>
-            </div>
+            <div class="dropdown-menu dropdown-menu-end">
+    @if(Auth::user()->role === 'student')
+        <a class="dropdown-item" href="{{ route('student.settings') }}">
+            <i class="bi bi-gear"></i> Settings
+        </a>
+    @elseif(Auth::user()->role === 'landlord')
+        <a class="dropdown-item" href="{{ route('landlord.settings') }}">
+            <i class="bi bi-gear"></i> Settings
+        </a>
+    @endif
+
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="dropdown-item">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+    </form>
+</div>
         </li>
     </ul>
 </nav>
