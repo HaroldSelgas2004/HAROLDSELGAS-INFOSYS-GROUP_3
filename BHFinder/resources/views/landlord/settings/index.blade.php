@@ -7,8 +7,6 @@
     <div class="card border-primary shadow-sm">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <span>Account Settings</span>
-            <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#accountSettingsForm" aria-expanded="true" aria-controls="accountSettingsForm">
-                <i class="fas fa-minus"></i>
             </button>
         </div>
 
