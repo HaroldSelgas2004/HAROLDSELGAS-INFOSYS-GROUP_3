@@ -76,7 +76,9 @@ Route::middleware('auth')->group(function () {
 // ----------------- Settings -----------------
 Route::get('/student/settings', [App\Http\Controllers\Student\SettingsController::class, 'index'])
     ->name('student.settings');
-
+Route::post('/student/settings', [App\Http\Controllers\Student\SettingsController::class, 'update'])
+    ->name('student.settings.update');
 Route::get('/landlord/settings', [App\Http\Controllers\Landlord\SettingsController::class, 'index'])
     ->name('landlord.settings');
-    
+Route::post('/landlord/settings', [App\Http\Controllers\Landlord\SettingsController::class, 'update'])
+    ->name('landlord.settings.update');
